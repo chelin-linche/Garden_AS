@@ -1,0 +1,52 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/plots/index",
+    "pages/plots/detail",
+    "pages/records/index",
+    "pages/records/add",
+    "pages/vegetables/index",
+    "pages/vegetables/detail",
+    "pages/harvest/index",
+    "pages/harvest/add"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#2ecc71",
+    "navigationBarTitleText": "楼顶菜园",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f0f7f0"
+  },
+  "tabBar": {
+    "color": "#999",
+    "selectedColor": "#2ecc71",
+    "backgroundColor": "#fff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tab_home.png",
+        "selectedIconPath": "images/tab_home_hl.png"
+      },
+      {
+        "pagePath": "pages/plots/index",
+        "text": "地块",
+        "iconPath": "images/tab_plot.png",
+        "selectedIconPath": "images/tab_plot_hl.png"
+      },
+      {
+        "pagePath": "pages/records/index",
+        "text": "种植",
+        "iconPath": "images/tab_record.png",
+        "selectedIconPath": "images/tab_record_hl.png"
+      },
+      {
+        "pagePath": "pages/harvest/index",
+        "text": "账本",
+        "iconPath": "images/tab_veg.png",
+        "selectedIconPath": "images/tab_veg_hl.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

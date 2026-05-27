@@ -1,0 +1,109 @@
+<!-- 种植记录 + 浇水管理 -->
+<view class="page">
+
+  <!-- ===== 统计头部 ===== -->
+  <view class="stats-header">
+    <view class="stats-row">
+      <view class="stats-item" wx:for="{{activityTypes}}" wx:key="value" wx:for-index="i" wx:for-item="at">
+        <text class="stats-icon">{{at.icon}}</text>
+        <text class="stats-count">{{stats.byType[at.value] || 0}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 筛选栏 ===== -->
+  <view class="filter-bar">
+    <view class="filter-btn" bindtap="toggleFilter">
+      <text wx:if="{{!filterType && !filterPlot}}">📋 全部记录</text>
+      <text wx:else>📋 已筛选</text>
+      <text class="filter-arrow">▼</text>
+    </view>
+    <view class="filter-result-count">{{filteredRecords.length}} 条</view>
+  </view>
+
+  <!-- ===== 筛选面板 ===== -->
+  <view class="filter-panel {{showFilter ? 'show' : ''}}">
+    <view class="filter-group">
+      <view class="filter-label">操作类型</view>
+      <picker mode="selector" range="{{activityOptions}}" range-key="label" value="{{filterTypeIndex}}" bindchange="onFilterTypeChange">
+        <view class="filter-value">{{filterTypeLabel}}</view>
+      </picker>
+    </view>
+    <view class="filter-group">
+      <view class="filter-label">地块</view>
+      <picker mode="selector" range="{{plotOptions}}" range-key="name" value="{{filterPlotIndex}}" bindchange="onFilterPlotChange">
+        <view class="filter-value">{{filterPlotLabel}}</view>
+      </picker>
+    </view>
+    <view class="filter-actions">
+      <view class="filter-action-btn reset" bindtap="resetFilter">重置</view>
+      <view class="filter-action-btn apply" bindtap="applyFilter">应用</view>
+    </view>
+  </view>
+
+  <!-- ===== 浇水看板 ===== -->
+  <view class="card" wx:if="{{wateringItems.length > 0}}">
+    <view class="section-title">💧 浇水管理</view>
+    <view class="water-item" wx:for="{{wateringItems}}" wx:key="key">
+      <view class="water-top">
+        <view class="water-left">
+          <text class="water-crop">{{item.cropName}}</text>
+          <text class="water-stage" wx:if="{{item.stageInfo}}">{{item.stageInfo.label}}</text>
+        </view>
+        <view class="water-status {{item.needsWater ? 'due' : ''}}">
+          {{item.wateredToday ? '已浇' : (item.needsWater ? '需浇水' : '')}}
+        </view>
+      </view>
+      <view class="water-info-row">
+        <text>已种 {{item.daysSincePlanted}} 天</text>
+        <text>距上次浇水 {{item.daysSinceWatered}} 天 / 周期 {{item.cycle}} 天</text>
+      </view>
+      <view class="progress-bar">
+        <view class="progress-fill {{item.progressClass}}" style="width:{{item.progressWidth}}%"></view>
+      </view>
+      <view class="water-action" wx:if="{{!item.wateredToday}}" data-key="{{item.key}}" bindtap="markWatered">
+        💧 今日已浇水
+      </view>
+      <view class="water-action done" wx:else>
+        ✅ 今日已浇水
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 记录列表 ===== -->
+  <block wx:if="{{filteredRecords.length > 0}}">
+    <view class="record-card" wx:for="{{filteredRecords}}" wx:key="id" wx:for-index="idx">
+      <view class="record-card-header">
+        <view class="record-card-icon">{{item.typeInfo.icon}}</view>
+        <view class="record-card-info">
+          <view class="record-card-type">{{item.typeInfo.label}}</view>
+          <view class="record-card-date">{{item.createdAt}}</view>
+        </view>
+        <view class="tag tag-green">{{item.plotName}}</view>
+      </view>
+      <view class="record-card-body">
+        <view class="record-card-crop" wx:if="{{item.cropName}}">
+          <text class="record-label">作物：</text>{{item.cropName}}
+          <text class="record-stage tag tag-orange" wx:if="{{item.stageInfo}}">{{item.stageIcon}} {{item.stageLabel}}</text>
+        </view>
+        <view class="record-card-notes" wx:if="{{item.notes}}">{{item.notes}}</view>
+      </view>
+      <view class="record-card-actions">
+        <text class="record-del" data-id="{{item.id}}" bindtap="deleteRecord">删除</text>
+      </view>
+    </view>
+  </block>
+  <block wx:else>
+    <view class="empty-state">
+      <view class="icon">🌱</view>
+      <view>还没有种植记录</view>
+      <view style="margin-top: 20rpx;">
+        <view class="btn-primary" bindtap="addRecord">开始记录</view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 浮动按钮 -->
+  <view class="fab" bindtap="addRecord">+</view>
+
+</view>

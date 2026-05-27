@@ -1,0 +1,123 @@
+/* 地块详情 - 九宫格 */
+.page { padding-bottom: 40rpx; }
+
+/* ===== 头部 ===== */
+.detail-header {
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+  padding: 40rpx;
+  color: #fff;
+}
+.detail-header-top { display: flex; align-items: center; gap: 16rpx; }
+.detail-name { font-size: 40rpx; font-weight: 700; }
+.detail-edit { font-size: 28rpx; }
+.detail-meta { font-size: 24rpx; opacity: 0.85; margin: 8rpx 0 0; }
+
+/* ===== 地块分段布局 ===== */
+.grid-tip { color: #bbb; font-size: 22rpx; }
+.section-list {
+  margin-top: 20rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+.section-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 20rpx;
+  background: #f9fdf9;
+  border: 2rpx solid #e8f0e8;
+  border-radius: 16rpx;
+  transition: all 0.2s;
+}
+.section-item:active { background: #f0faf4; }
+.section-item.occupied {
+  background: #e8f8f0;
+  border-color: #a5d6a7;
+}
+.section-label {
+  width: 80rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #2ecc71;
+  flex-shrink: 0;
+}
+.section-body { flex: 1; }
+.section-crop {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #2e7d32;
+}
+.section-placeholder {
+  font-size: 26rpx;
+  color: #bbb;
+}
+.section-arrow {
+  font-size: 36rpx;
+  color: #ccc;
+  margin-left: 12rpx;
+  flex-shrink: 0;
+}
+.add-section-btn {
+  margin-top: 20rpx;
+  padding: 22rpx;
+  text-align: center;
+  border: 2rpx dashed #c8e6c9;
+  border-radius: 16rpx;
+  font-size: 26rpx;
+  color: #2ecc71;
+  font-weight: 500;
+}
+.add-section-btn:active { background: #f0faf4; }
+
+/* ===== 种植统计 ===== */
+.stats-inline { display: flex; flex-wrap: wrap; gap: 12rpx; }
+.stats-inline-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  background: #f0faf4;
+  padding: 10rpx 16rpx;
+  border-radius: 10rpx;
+}
+.stats-inline-crop { font-size: 26rpx; color: #333; font-weight: 500; }
+.stats-inline-count { font-size: 20rpx; color: #999; }
+
+/* ===== 时间线 ===== */
+.add-btn { color: #2ecc71; font-size: 24rpx; font-weight: 500; }
+.timeline-item {
+  display: flex;
+  padding: 20rpx 0;
+  border-left: 3rpx solid #e8f8f0;
+  margin-left: 12rpx;
+  padding-left: 30rpx;
+  position: relative;
+}
+.timeline-item:last-child { border-left-color: transparent; }
+.timeline-dot {
+  position: absolute; left: -10rpx; top: 28rpx;
+  width: 18rpx; height: 18rpx; border-radius: 50%;
+  background: #2ecc71; border: 3rpx solid #e8f8f0;
+}
+.timeline-body { flex: 1; }
+.timeline-top { margin-bottom: 6rpx; display: flex; align-items: center; gap: 8rpx; flex-wrap: wrap; }
+.timeline-type { font-size: 26rpx; font-weight: 500; color: #333; }
+.timeline-crop { font-size: 24rpx; color: #999; }
+.timeline-note { font-size: 24rpx; color: #666; margin: 6rpx 0; line-height: 1.4; }
+.timeline-meta { font-size: 20rpx; color: #bbb; margin-top: 4rpx; display: flex; gap: 20rpx; }
+.timeline-del { color: #e74c3c; }
+
+/* ===== 弹窗 ===== */
+.modal-mask {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.4); z-index: 1000;
+  display: none; justify-content: center; align-items: center;
+}
+.modal-mask.show { display: flex; }
+.modal-content { background: #fff; border-radius: 24rpx; padding: 40rpx; width: 600rpx; }
+.modal-title { font-size: 32rpx; font-weight: 600; margin-bottom: 30rpx; text-align: center; }
+.modal-actions { display: flex; gap: 20rpx; margin-top: 30rpx; }
+.modal-btn { flex: 1; text-align: center; padding: 20rpx; border-radius: 12rpx; font-size: 28rpx; font-weight: 500; }
+.modal-btn.cancel { background: #f5f5f5; color: #666; }
+.modal-btn.confirm { background: #2ecc71; color: #fff; }
+
+.empty-small { text-align: center; color: #ccc; padding: 30rpx 0; font-size: 26rpx; }

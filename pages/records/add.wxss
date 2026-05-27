@@ -1,0 +1,38 @@
+/* 添加记录 */
+.page { padding-bottom: 40rpx; }
+
+/* 快选类型 */
+.type-quick-select, .stage-quick-select {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-bottom: 30rpx;
+}
+.type-option, .stage-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16rpx 20rpx;
+  border-radius: 16rpx;
+  background: #f9faf9;
+  border: 2rpx solid transparent;
+  min-width: 100rpx;
+  transition: all 0.2s;
+}
+.type-option.selected, .stage-option.selected {
+  background: #e8f8f0;
+  border-color: #2ecc71;
+}
+.type-icon, .stage-label { font-size: 36rpx; }
+.type-label, .stage-label { font-size: 20rpx; color: #666; margin-top: 4rpx; }
+.selected .type-label, .selected .stage-label { color: #2ecc71; font-weight: 500; }
+
+/* 提交 */
+.submit-area { margin-top: 40rpx; }
+.submit-btn {
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+  color: #fff; text-align: center; padding: 24rpx;
+  border-radius: 16rpx; font-size: 30rpx; font-weight: 600;
+}
+.submit-btn:active { opacity: 0.85; }
+.submit-btn.disabled { opacity: 0.6; }

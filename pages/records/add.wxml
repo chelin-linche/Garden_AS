@@ -1,0 +1,98 @@
+<!-- 添加种植记录 -->
+<view class="page">
+  <view class="card">
+    <view class="page-title">📝 新种植记录</view>
+
+    <!-- 地块 -->
+    <view class="form-group">
+      <view class="form-label">地块 *</view>
+      <picker mode="selector" range="{{plots}}" range-key="name" value="{{plotIndex}}" bindchange="onPlotChange">
+        <view class="form-picker">
+          <text wx:if="{{form.plotName}}">{{form.plotName}}</text>
+          <text wx:else style="color:#ccc">请选择地块</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 操作类型 -->
+    <view class="form-group">
+      <view class="form-label">操作类型 *</view>
+      <picker mode="selector" range="{{activityTypes}}" range-key="label" value="{{typeIndex}}" bindchange="onTypeChange">
+        <view class="form-picker">
+          <text wx:if="{{form.type}}">{{activityTypes[typeIndex].icon}} {{activityTypes[typeIndex].label}}</text>
+          <text wx:else style="color:#ccc">请选择操作类型</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 快选类型 -->
+    <view class="type-quick-select">
+      <view
+        class="type-option {{form.type === item.value ? 'selected' : ''}}"
+        wx:for="{{activityTypes}}" wx:key="value"
+        data-idx="{{index}}" bindtap="onTypeChange"
+      >
+        <text class="type-icon">{{item.icon}}</text>
+        <text class="type-label">{{item.label}}</text>
+      </view>
+    </view>
+
+    <!-- 作物名称 -->
+    <view class="form-group">
+      <view class="form-label">作物名称</view>
+      <input class="form-input" placeholder="例：番茄、小白菜" placeholder-class="form-placeholder" value="{{form.cropName}}" bindinput="onCropNameInput" />
+    </view>
+
+    <!-- 生长阶段 -->
+    <view class="form-group">
+      <view class="form-label">生长阶段</view>
+      <picker mode="selector" range="{{growthStages}}" range-key="label" value="{{stageIndex}}" bindchange="onStageChange">
+        <view class="form-picker">
+          <text wx:if="{{form.stage}}">{{growthStages[stageIndex].icon}} {{growthStages[stageIndex].label}}</text>
+          <text wx:else style="color:#ccc">选择当前生长阶段</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 生长阶段快选 -->
+    <view class="stage-quick-select">
+      <view
+        class="stage-option {{form.stage === item.value ? 'selected' : ''}}"
+        wx:for="{{growthStages}}" wx:key="value"
+        data-idx="{{index}}" bindtap="onStageChange"
+      >
+        <text>{{item.icon}}</text>
+        <text class="stage-label">{{item.label}}</text>
+      </view>
+    </view>
+
+    <!-- 定植日期 -->
+    <view class="form-group" wx:if="{{form.type === 'sow'}}">
+      <view class="form-label">播种/定植日期</view>
+      <picker mode="date" value="{{form.plantedDate}}" bindchange="onPlantedDateChange">
+        <view class="form-picker">{{form.plantedDate || '选择日期（用于计算生长天数）'}}</view>
+      </picker>
+    </view>
+
+    <!-- 日期 -->
+    <view class="form-group">
+      <view class="form-label">记录日期</view>
+      <picker mode="date" value="{{form.date}}" bindchange="onDateChange">
+        <view class="form-picker">{{form.date}}</view>
+      </picker>
+    </view>
+
+    <!-- 备注 -->
+    <view class="form-group">
+      <view class="form-label">备注</view>
+      <textarea class="form-textarea" placeholder="记录一下细节…（如用量、生长情况等）" value="{{form.notes}}" bindinput="onNotesInput" />
+    </view>
+
+    <!-- 提交 -->
+    <view class="submit-area">
+      <view class="submit-btn {{submitting ? 'disabled' : ''}}" bindtap="submitRecord">
+        {{submitting ? '保存中...' : '✅ 保存记录'}}
+      </view>
+    </view>
+  </view>
+</view>

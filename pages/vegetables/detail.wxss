@@ -1,0 +1,103 @@
+/* 蔬菜详情 */
+.page { padding-bottom: 40rpx; }
+
+.veg-detail-header {
+  text-align: center;
+  padding: 60rpx 40rpx 40rpx;
+  background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+}
+.veg-detail-icon {
+  font-size: 100rpx;
+  margin-bottom: 16rpx;
+}
+.veg-detail-name {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 12rpx;
+}
+
+/* 信息行 */
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid #f5f5f5;
+}
+.info-row:last-child { border-bottom: none; }
+.info-label {
+  font-size: 26rpx;
+  color: #999;
+}
+.info-value {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.tips-content {
+  font-size: 28rpx;
+  color: #555;
+  line-height: 1.6;
+}
+
+.edit-btn {
+  display: inline-block;
+  color: #4CAF50;
+  font-size: 28rpx;
+  font-weight: 500;
+  padding: 16rpx 40rpx;
+  border: 2rpx solid #4CAF50;
+  border-radius: 12rpx;
+}
+.edit-btn:active {
+  background: #e8f5e9;
+}
+
+/* 模态弹窗 */
+.modal-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 1000;
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+.modal-mask.show { display: flex; }
+.modal-content {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 40rpx;
+  width: 650rpx;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+.modal-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  margin-bottom: 30rpx;
+  text-align: center;
+}
+.modal-actions {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 30rpx;
+}
+.modal-btn {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+}
+.modal-btn.cancel {
+  background: #f5f5f5;
+  color: #666;
+}
+.modal-btn.confirm {
+  background: #4CAF50;
+  color: #fff;
+}

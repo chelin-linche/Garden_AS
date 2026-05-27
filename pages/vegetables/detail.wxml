@@ -1,0 +1,63 @@
+<!-- 蔬菜详情 -->
+<view class="page" wx:if="{{vegetable}}">
+
+  <view class="veg-detail-header">
+    <view class="veg-detail-icon">{{vegetable.icon || '🥬'}}</view>
+    <view class="veg-detail-name">{{vegetable.name}}</view>
+    <view class="tag tag-green">{{vegetable.categoryInfo.label}}</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">📋 基本信息</view>
+    <view class="info-row">
+      <text class="info-label">种植季节</text>
+      <text class="info-value">{{vegetable.season || '未填写'}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">生长周期</text>
+      <text class="info-value">{{vegetable.days ? vegetable.days + ' 天' : '未填写'}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">💡 种植要点</view>
+    <view class="tips-content">{{vegetable.tips || '暂无种植建议'}}</view>
+  </view>
+
+  <view class="card" style="text-align: center;">
+    <view class="edit-btn" bindtap="showEditDialog">✏️ 编辑信息</view>
+  </view>
+
+  <!-- 编辑弹窗 -->
+  <view class="modal-mask {{showEdit ? 'show' : ''}}" bindtap="cancelEdit">
+    <view class="modal-content" catchtap="">
+      <view class="modal-title">编辑蔬菜信息</view>
+
+      <view class="form-group">
+        <view class="form-label">名称</view>
+        <input class="form-input" value="{{editForm.name}}" data-field="name" bindinput="onEditField" />
+      </view>
+
+      <view class="form-group">
+        <view class="form-label">生长周期（天）</view>
+        <input class="form-input" value="{{editForm.days}}" data-field="days" bindinput="onEditField" placeholder="例：30-45" />
+      </view>
+
+      <view class="form-group">
+        <view class="form-label">种植季节</view>
+        <input class="form-input" value="{{editForm.season}}" data-field="season" bindinput="onEditField" placeholder="例：春/秋" />
+      </view>
+
+      <view class="form-group">
+        <view class="form-label">种植要点</view>
+        <textarea class="form-textarea" value="{{editForm.tips}}" data-field="tips" bindinput="onEditField" placeholder="输入种植建议..." />
+      </view>
+
+      <view class="modal-actions">
+        <view class="modal-btn cancel" bindtap="cancelEdit">取消</view>
+        <view class="modal-btn confirm" bindtap="saveEdit">保存</view>
+      </view>
+    </view>
+  </view>
+
+</view>

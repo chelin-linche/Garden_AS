@@ -1,0 +1,125 @@
+<!-- 账本：采收日记 + 成本统计 -->
+<view class="page">
+
+  <!-- ===== 统计总览 ===== -->
+  <view class="summary-card">
+    <view class="summary-row">
+      <view class="summary-item">
+        <text class="summary-num">{{stats.totalHarvests}}</text>
+        <text class="summary-label">采收次数</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-num">{{stats.totalKg}}<text style="font-size:20rpx;">kg</text></text>
+        <text class="summary-label">总产量</text>
+      </view>
+    </view>
+    <view class="summary-row">
+      <view class="summary-item">
+        <text class="summary-num" style="color:#2ecc71;">≈¥{{stats.totalIncome}}</text>
+        <text class="summary-label">产出价值</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-num" style="color:#e74c3c;">¥{{stats.totalCost}}</text>
+        <text class="summary-label">总投入</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-num {{stats.netProfit >= 0 ? 'profit' : 'loss'}}">{{stats.netProfit >= 0 ? '+' : ''}}¥{{stats.netProfit}}</text>
+        <text class="summary-label">净收益</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== Tab 切换 ===== -->
+  <view class="tab-bar">
+    <view class="tab-item {{tab === 'harvest' ? 'active' : ''}}" data-tab="harvest" bindtap="switchTab">
+      🧺 采收日记
+    </view>
+    <view class="tab-item {{tab === 'cost' ? 'active' : ''}}" data-tab="cost" bindtap="switchTab">
+      💰 成本记录
+    </view>
+  </view>
+
+  <!-- ===== 采收列表 ===== -->
+  <block wx:if="{{tab === 'harvest'}}">
+    <block wx:if="{{harvests.length > 0}}">
+      <view class="list-item" wx:for="{{harvests}}" wx:key="id">
+        <view class="list-item-left">
+          <view class="list-item-icon">🧺</view>
+          <view>
+            <view class="list-item-title">{{item.cropName || '蔬菜'}}</view>
+            <view class="list-item-meta">{{item.plotName}} · {{item.date}}</view>
+            <view class="list-item-notes" wx:if="{{item.notes}}">{{item.notes}}</view>
+          </view>
+        </view>
+        <view class="list-item-right">
+          <view class="list-item-weight">{{item.weight}}<text style="font-size:20rpx;">{{item.unit || '斤'}}</text></view>
+          <view class="list-item-del" data-type="harvest" data-id="{{item.id}}" bindtap="deleteItem">删除</view>
+        </view>
+      </view>
+    </block>
+    <block wx:else>
+      <view class="empty-state">
+        <view class="icon">🧺</view>
+        <view>还没有采收记录</view>
+        <view style="margin-top:20rpx;">
+          <view class="btn-primary btn-small" bindtap="addHarvest">记录采收</view>
+        </view>
+      </view>
+    </block>
+  </block>
+
+  <!-- ===== 成本列表 ===== -->
+  <block wx:if="{{tab === 'cost'}}">
+    <block wx:if="{{costs.length > 0}}">
+      <view class="list-item" wx:for="{{costs}}" wx:key="id">
+        <view class="list-item-left">
+          <view class="list-item-icon">{{item.categoryIcon || '💰'}}</view>
+          <view>
+            <view class="list-item-title">{{item.description || item.categoryLabel || '支出'}}</view>
+            <view class="list-item-meta">{{item.date}}</view>
+            <view class="list-item-tag tag tag-brown" wx:if="{{item.categoryLabel}}">{{item.categoryLabel}}</view>
+          </view>
+        </view>
+        <view class="list-item-right">
+          <view class="list-item-cost">-¥{{item.amount}}</view>
+          <view class="list-item-del" data-type="cost" data-id="{{item.id}}" bindtap="deleteItem">删除</view>
+        </view>
+      </view>
+    </block>
+    <block wx:else>
+      <view class="empty-state">
+        <view class="icon">💰</view>
+        <view>还没有成本记录</view>
+        <view style="margin-top:20rpx;">
+          <view class="btn-primary btn-small" bindtap="addCost">记录支出</view>
+        </view>
+      </view>
+    </block>
+  </block>
+
+  <!-- ===== 底部导航 ===== -->
+  <view class="bottom-actions">
+    <view class="bottom-action-btn" bindtap="addHarvest" wx:if="{{tab === 'harvest'}}">
+      🧺 记录采收
+    </view>
+    <view class="bottom-action-btn" bindtap="addCost" wx:if="{{tab === 'cost'}}">
+      💰 记录支出
+    </view>
+    <view class="bottom-action-btn secondary" bindtap="goToVegetables">
+      🥬 蔬菜图鉴
+    </view>
+  </view>
+
+  <!-- ===== 删除确认 ===== -->
+  <view class="modal-mask {{showDeleteModal ? 'show' : ''}}" bindtap="cancelDelete">
+    <view class="modal-content" catchtap="">
+      <view class="modal-title">确认删除</view>
+      <view style="text-align:center;margin-bottom:20rpx;">确定删除这条记录吗？</view>
+      <view class="modal-actions">
+        <view class="modal-btn cancel" bindtap="cancelDelete">取消</view>
+        <view class="modal-btn confirm" style="background:#e74c3c;" bindtap="confirmDelete">删除</view>
+      </view>
+    </view>
+  </view>
+
+</view>

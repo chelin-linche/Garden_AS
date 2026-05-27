@@ -1,0 +1,116 @@
+<!-- 首页：菜园仪表盘 -->
+<view class="page">
+
+  <!-- ===== 头部 ===== -->
+  <view class="header-card">
+    <view class="header-top">
+      <view>
+        <view class="header-title">🌿 楼顶菜园</view>
+        <view class="header-subtitle">{{weather.icon}} {{weather.temp}} · {{weather.text}}</view>
+      </view>
+      <view class="header-wind">风力 {{weather.windLevel}} 级</view>
+    </view>
+  </view>
+
+  <!-- ===== 环境告警 ===== -->
+  <block wx:if="{{hasAlerts}}">
+    <view class="alert-banner {{item.type}}" wx:for="{{alerts}}" wx:key="*this">
+      <text style="font-size: 32rpx;">{{item.icon}}</text>
+      <text>{{item.text}}</text>
+    </view>
+  </block>
+
+  <!-- ===== 统计卡片 ===== -->
+  <view class="stats-grid">
+    <view class="stat-item" bindtap="goToRecords">
+      <view class="stat-num">{{stats.totalRecords}}</view>
+      <view class="stat-label">总记录</view>
+    </view>
+    <view class="stat-item" bindtap="goToPlots">
+      <view class="stat-num">{{stats.totalCrops}}</view>
+      <view class="stat-label">作物数</view>
+    </view>
+    <view class="stat-item" bindtap="goToHarvest">
+      <view class="stat-num">{{stats.totalHarvests}}</view>
+      <view class="stat-label">收获次</view>
+    </view>
+    <view class="stat-item">
+      <view class="stat-num">{{stats.totalHarvestKg}}<text style="font-size:20rpx;">kg</text></view>
+      <view class="stat-label">总产量</view>
+    </view>
+  </view>
+
+  <!-- ===== 今日采收 ===== -->
+  <view class="card" wx:if="{{hasTodayHarvests}}">
+    <view class="flex-between">
+      <view class="section-title">🧺 今日采收</view>
+      <view class="more-link" bindtap="goToHarvest">查看账本 ›</view>
+    </view>
+    <view class="harvest-mini-item" wx:for="{{todayHarvests}}" wx:key="id">
+      <text>{{item.cropName}}</text>
+      <text class="tag tag-green">{{item.weight}}{{item.unit}}</text>
+    </view>
+  </view>
+
+  <!-- ===== 今日待办 ===== -->
+  <view class="card">
+    <view class="flex-between">
+      <view class="section-title">📋 今日待办</view>
+      <view class="add-task-btn" bindtap="goToAddRecord">+ 记录</view>
+    </view>
+    <block wx:if="{{todayTasks.length > 0}}">
+      <view class="task-item" wx:for="{{todayTasks}}" wx:key="id" data-index="{{index}}" bindtap="completeTask">
+        <view class="task-check"><text wx:if="{{item.completed}}">✓</text></view>
+        <view class="task-content">
+          <view class="task-title {{item.completed ? 'done' : ''}}">{{item.title}}</view>
+          <view class="task-plot">{{item.plotName}}</view>
+        </view>
+      </view>
+    </block>
+    <block wx:else>
+      <view class="empty-small">今天没有待办事项 ✨</view>
+    </block>
+  </view>
+
+  <!-- ===== 地块概览 ===== -->
+  <view class="card">
+    <view class="flex-between">
+      <view class="section-title">📍 地块概览</view>
+      <view class="more-link" bindtap="goToPlots">查看全部 ›</view>
+    </view>
+    <view class="plot-mini-card" wx:for="{{plots}}" wx:key="id" data-id="{{item.id}}" bindtap="goToPlot">
+      <view class="plot-mini-left">
+        <view class="plot-mini-name">{{item.name}} · {{item.location}}</view>
+        <view class="plot-mini-info">{{item.area}}m²
+          <text wx:if="{{item.crops.length > 0}}"> · 种植：<text wx:for="{{item.crops}}" wx:for-item="c" wx:key="*this">{{c}} </text></text>
+          <text wx:else> · 暂未种植</text>
+        </view>
+      </view>
+      <view class="plot-mini-arrow">›</view>
+    </view>
+  </view>
+
+  <!-- ===== 最近动态 ===== -->
+  <view class="card">
+    <view class="flex-between">
+      <view class="section-title">📝 最近动态</view>
+      <view class="more-link" bindtap="goToRecords">查看全部 ›</view>
+    </view>
+    <block wx:if="{{hasRecentRecords}}">
+      <view class="record-mini-item" wx:for="{{recentRecords}}" wx:key="id">
+        <view class="record-mini-icon">{{item.typeInfo.icon}}</view>
+        <view class="record-mini-body">
+          <view class="record-mini-title">{{item.typeInfo.label}} · {{item.cropName}}</view>
+          <view class="record-mini-meta">{{item.plotName}} · {{item.createdAt}}</view>
+        </view>
+      </view>
+    </block>
+    <block wx:else>
+      <view class="empty-small">还没有记录，快开始吧 🌱</view>
+    </block>
+  </view>
+
+  <!-- 浮动按钮 -->
+  <view class="fab" bindtap="goToAddRecord">+</view>
+
+</view>

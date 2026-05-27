@@ -1,0 +1,160 @@
+/* 地块列表页 */
+.page { padding-bottom: 40rpx; }
+
+.plot-tip {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 8rpx;
+}
+
+.plot-card {
+  background: #fff;
+  border-radius: 20rpx;
+  margin: 20rpx 30rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+.plot-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 2rpx solid #f5f5f5;
+}
+.plot-header:active { background: #f9faf9; }
+.plot-name {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #333;
+}
+.plot-location {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 6rpx;
+}
+.plot-header-right {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+.plot-status {
+  padding: 6rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  background: #f5f5f5;
+  color: #999;
+}
+.plot-status.active {
+  background: #e8f5e9;
+  color: #4CAF50;
+}
+.plot-arrow {
+  font-size: 36rpx;
+  color: #ccc;
+}
+
+.plot-body { padding: 24rpx 30rpx; }
+.plot-section-title {
+  font-size: 26rpx;
+  color: #666;
+  font-weight: 500;
+  margin-bottom: 12rpx;
+}
+
+.crop-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+.crop-tag {
+  display: flex;
+  align-items: center;
+  background: #e8f5e9;
+  color: #4CAF50;
+  padding: 8rpx 16rpx;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+}
+.crop-tag-del {
+  margin-left: 10rpx;
+  width: 30rpx;
+  height: 30rpx;
+  border-radius: 50%;
+  background: rgba(76, 175, 80, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22rpx;
+  color: #4CAF50;
+}
+
+.plot-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 2rpx solid #f5f5f5;
+}
+.plot-action-btn {
+  color: #4CAF50;
+  font-size: 26rpx;
+  font-weight: 500;
+}
+.plot-action-link {
+  color: #999;
+  font-size: 24rpx;
+}
+
+.plot-footer {
+  padding: 16rpx 30rpx;
+  background: #f9faf9;
+  font-size: 22rpx;
+  color: #bbb;
+}
+
+/* 模态弹窗 */
+.modal-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 1000;
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+.modal-mask.show { display: flex; }
+.modal-content {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 40rpx;
+  width: 600rpx;
+}
+.modal-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  margin-bottom: 30rpx;
+  text-align: center;
+}
+.modal-actions {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 30rpx;
+}
+.modal-btn {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+}
+.modal-btn.cancel {
+  background: #f5f5f5;
+  color: #666;
+}
+.modal-btn.confirm {
+  background: #4CAF50;
+  color: #fff;
+}

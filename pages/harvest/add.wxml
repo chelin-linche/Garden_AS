@@ -1,0 +1,93 @@
+<!-- 添加采收/成本记录 -->
+<view class="page">
+  <view class="card">
+    <!-- 采收表单 -->
+    <block wx:if="{{type === 'harvest'}}">
+      <view class="page-title">🧺 记录采收</view>
+
+      <view class="form-group">
+        <view class="form-label">作物名称 *</view>
+        <input class="form-input" placeholder="例：番茄、圣女果" value="{{form.cropName}}" bindinput="onCropNameInput" />
+      </view>
+
+      <view class="flex-row" style="gap: 20rpx;">
+        <view class="form-group" style="flex:2;">
+          <view class="form-label">重量/数量 *</view>
+          <input class="form-input" placeholder="例：3" type="digit" value="{{form.weight}}" bindinput="onWeightInput" />
+        </view>
+        <view class="form-group" style="flex:1;">
+          <view class="form-label">单位</view>
+          <picker mode="selector" range="{{['斤','克','个','把']}}" value="0" bindchange="onUnitChange">
+            <view class="form-picker">{{form.unit}}</view>
+          </picker>
+        </view>
+      </view>
+
+      <view class="form-group">
+        <view class="form-label">地块</view>
+        <picker mode="selector" range="{{plots}}" range-key="name" value="{{plotIndex}}" bindchange="onPlotChange">
+          <view class="form-picker">{{form.plotName}}</view>
+        </picker>
+      </view>
+    </block>
+
+    <!-- 成本表单 -->
+    <block wx:if="{{type === 'cost'}}">
+      <view class="page-title">💰 记录支出</view>
+
+      <view class="form-group">
+        <view class="form-label">支出类别 *</view>
+        <picker mode="selector" range="{{costCategories}}" range-key="label" value="{{categoryIndex}}" bindchange="onCategoryChange">
+          <view class="form-picker">
+            <text wx:if="{{form.category}}">{{costCategories[categoryIndex].icon}} {{costCategories[categoryIndex].label}}</text>
+            <text wx:else style="color:#ccc">请选择类别</text>
+          </view>
+        </picker>
+      </view>
+
+      <!-- 快选类别 -->
+      <view class="cat-quick-select">
+        <view
+          class="cat-option {{form.category === item.value ? 'selected' : ''}}"
+          wx:for="{{costCategories}}" wx:key="value"
+          data-value="{{item.value}}"
+          data-idx="{{index}}"
+          bindtap="onCategoryChange"
+        >
+          <text>{{item.icon}}</text>
+          <text style="font-size:20rpx;margin-top:4rpx;">{{item.label}}</text>
+        </view>
+      </view>
+
+      <view class="form-group">
+        <view class="form-label">金额（元）*</view>
+        <input class="form-input" placeholder="例：25" type="digit" value="{{form.amount}}" bindinput="onAmountInput" />
+      </view>
+
+      <view class="form-group">
+        <view class="form-label">支出说明 *</view>
+        <input class="form-input" placeholder="例：番茄种子 2 包" value="{{form.description}}" bindinput="onDescriptionInput" />
+      </view>
+    </block>
+
+    <!-- 公共字段 -->
+    <view class="form-group">
+      <view class="form-label">日期</view>
+      <picker mode="date" value="{{form.date}}" bindchange="onDateChange">
+        <view class="form-picker">{{form.date}}</view>
+      </picker>
+    </view>
+
+    <view class="form-group">
+      <view class="form-label">备注</view>
+      <textarea class="form-textarea" placeholder="额外说明…" value="{{form.notes}}" bindinput="onNotesInput" />
+    </view>
+
+    <!-- 提交 -->
+    <view class="submit-area">
+      <view class="submit-btn {{submitting ? 'disabled' : ''}}" bindtap="submitForm">
+        {{submitting ? '保存中...' : '✅ 保存'}}
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,95 @@
+<!-- 地块详情：九宫格画布 -->
+<view class="page" wx:if="{{plot}}">
+
+  <!-- ===== 地块头部 ===== -->
+  <view class="detail-header">
+    <view class="detail-header-top">
+      <view class="detail-name">{{plot.name}}</view>
+      <view class="detail-edit" bindtap="showEditNameDialog">✏️</view>
+    </view>
+    <view class="detail-meta">{{plot.location}} · {{plot.area}}m²</view>
+  </view>
+
+  <!-- ===== 地块分段布局 ===== -->
+  <view class="card">
+    <view class="flex-between">
+      <view class="section-title">🗺️ 种植布局</view>
+      <view class="grid-tip">点击分段管理作物</view>
+    </view>
+    <view class="section-list">
+      <view
+        class="section-item {{item.crop ? 'occupied' : ''}}"
+        wx:for="{{grid}}"
+        wx:key="id"
+        data-cell-id="{{item.id}}"
+        bindtap="onCellTap"
+      >
+        <view class="section-label">{{item.label}}</view>
+        <view class="section-body" wx:if="{{item.crop}}">
+          <text class="section-crop">{{item.crop}}</text>
+        </view>
+        <view class="section-body" wx:else>
+          <text class="section-placeholder">+ 点击种植</text>
+        </view>
+        <view class="section-arrow">›</view>
+      </view>
+    </view>
+    <view class="add-section-btn" bindtap="addSection">+ 增加分段</view>
+  </view>
+
+  <!-- ===== 种植统计 ===== -->
+  <view class="card">
+    <view class="section-title">📊 种植统计</view>
+    <view class="stats-inline" wx:if="{{hasCrops}}">
+      <view class="stats-inline-item" wx:for="{{cropList}}" wx:key="name">
+        <text class="stats-inline-crop">{{item.name}}</text>
+        <text class="stats-inline-count">{{item.count}}格</text>
+      </view>
+    </view>
+    <view wx:if="{{!hasCrops}}" class="empty-small">还没有种植作物</view>
+  </view>
+
+  <!-- ===== 操作记录 ===== -->
+  <view class="card">
+    <view class="flex-between">
+      <view class="section-title">📝 操作记录</view>
+      <view class="add-btn" bindtap="addRecord">+ 写记录</view>
+    </view>
+    <block wx:if="{{records.length > 0}}">
+      <view class="timeline-item" wx:for="{{records}}" wx:key="id">
+        <view class="timeline-dot"></view>
+        <view class="timeline-body">
+          <view class="timeline-top">
+            <text class="timeline-type">{{item.typeInfo.icon}} {{item.typeInfo.label}}</text>
+            <text class="timeline-crop">{{item.cropName || '--'}}</text>
+            <text class="timeline-stage tag tag-green" wx:if="{{item.stage}}">{{item.stageLabel}}</text>
+          </view>
+          <view class="timeline-note" wx:if="{{item.notes}}">{{item.notes}}</view>
+          <view class="timeline-meta">
+            {{item.createdAt}}
+            <text class="timeline-del" data-id="{{item.id}}" bindtap="deleteRecord">删除</text>
+          </view>
+        </view>
+      </view>
+    </block>
+    <block wx:else>
+      <view class="empty-small">暂无记录，开始记录吧 🌱</view>
+    </block>
+  </view>
+
+  <!-- 浮动按钮 -->
+  <view class="fab" bindtap="addRecord">+</view>
+
+  <!-- ===== 编辑名称弹窗 ===== -->
+  <view class="modal-mask {{showEditName ? 'show' : ''}}" bindtap="cancelEditName">
+    <view class="modal-content" catchtap="">
+      <view class="modal-title">修改地块名称</view>
+      <input class="form-input" value="{{editName}}" bindinput="onEditNameInput" focus="{{showEditName}}" />
+      <view class="modal-actions">
+        <view class="modal-btn cancel" bindtap="cancelEditName">取消</view>
+        <view class="modal-btn confirm" bindtap="confirmEditName">确认</view>
+      </view>
+    </view>
+  </view>
+
+</view>

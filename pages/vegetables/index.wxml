@@ -1,0 +1,49 @@
+<!-- 蔬菜图鉴 -->
+<view class="page">
+
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <input class="search-input" placeholder="🔍 搜索蔬菜..." value="{{keyword}}" bindinput="onSearchInput" />
+  </view>
+
+  <!-- 分类标签 -->
+  <view class="category-tabs">
+    <view
+      class="category-tab {{activeCategory === '' ? 'active' : ''}}"
+      data-category=""
+      bindtap="onCategoryTap"
+    >全部</view>
+    <view
+      class="category-tab {{activeCategory === item.value ? 'active' : ''}}"
+      wx:for="{{categories}}"
+      wx:key="value"
+      data-category="{{item.value}}"
+      bindtap="onCategoryTap"
+    >{{item.label}}</view>
+  </view>
+
+  <!-- 蔬菜网格 -->
+  <block wx:if="{{filtered.length > 0}}">
+    <view class="veg-grid">
+      <view
+        class="veg-card"
+        wx:for="{{filtered}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="goToDetail"
+      >
+        <view class="veg-icon">{{item.icon || '🥬'}}</view>
+        <view class="veg-name">{{item.name}}</view>
+        <view class="veg-category tag tag-green">{{item.categoryInfo.label}}</view>
+        <view class="veg-days" wx:if="{{item.days}}">{{item.days}}天</view>
+      </view>
+    </view>
+  </block>
+  <block wx:else>
+    <view class="empty-state">
+      <view class="icon">🥬</view>
+      <view>暂无蔬菜数据</view>
+    </view>
+  </block>
+
+</view>

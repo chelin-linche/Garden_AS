@@ -1,0 +1,62 @@
+<!-- 地块列表 -->
+<view class="page">
+
+  <view class="card">
+    <view class="page-title">📍 我的地块</view>
+    <view class="plot-tip">在商业大厦楼顶，共有 2 块 10m² 的菜地</view>
+  </view>
+
+  <block wx:for="{{plots}}" wx:key="id">
+    <view class="plot-card animate-fade-in">
+      <view class="plot-header" data-id="{{item.id}}" bindtap="goToDetail">
+        <view class="plot-header-left">
+          <view class="plot-name">{{item.name}}</view>
+          <view class="plot-location">{{item.location}} · {{item.area}}m²</view>
+        </view>
+        <view class="plot-header-right">
+          <view class="plot-status {{item.status === 'active' ? 'active' : ''}}">
+            {{item.status === 'active' ? '种植中' : '休整中'}}
+          </view>
+          <view class="plot-arrow">›</view>
+        </view>
+      </view>
+
+      <view class="plot-body">
+        <view class="plot-section-title">当前作物</view>
+        <block wx:if="{{item.crops && item.crops.length > 0}}">
+          <view class="crop-tag-list">
+            <view class="crop-tag" wx:for="{{item.crops}}" wx:key="*this">
+              <text>{{item}}</text>
+              <view class="crop-tag-del" data-plot-id="{{item.id}}" data-crop="{{item}}" bindtap="removeCrop">×</view>
+            </view>
+          </view>
+        </block>
+        <block wx:else>
+          <view class="empty-text" style="padding: 20rpx 0;">暂未种植作物</view>
+        </block>
+
+        <view class="plot-actions">
+          <view class="plot-action-btn" data-id="{{item.id}}" bindtap="showAddCropDialog">+ 添加作物</view>
+          <view class="plot-action-link" data-id="{{item.id}}" bindtap="goToDetail">查看详情 ›</view>
+        </view>
+      </view>
+
+      <view class="plot-footer">
+        <text>📝 {{item.recordCount || 0}} 条记录</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- 添加作物弹窗 -->
+  <view class="modal-mask {{showAddCrop ? 'show' : ''}}" bindtap="cancelAddCrop">
+    <view class="modal-content" catchtap="">
+      <view class="modal-title">添加作物</view>
+      <input class="form-input" placeholder="输入作物名称" value="{{cropName}}" bindinput="onCropNameInput" focus="{{showAddCrop}}" />
+      <view class="modal-actions">
+        <view class="modal-btn cancel" bindtap="cancelAddCrop">取消</view>
+        <view class="modal-btn confirm" bindtap="confirmAddCrop">确认</view>
+      </view>
+    </view>
+  </view>
+
+</view>
